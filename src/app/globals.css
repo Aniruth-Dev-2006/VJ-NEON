@@ -1,0 +1,367 @@
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --primary: #ff00ff; /* Neon Magenta */
+  --secondary: #00ffff; /* Neon Cyan */
+  --border-radius: 8px;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+}
+
+.neon-text-primary {
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 80px var(--primary);
+}
+
+.neon-text-secondary {
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--secondary), 0 0 40px var(--secondary), 0 0 80px var(--secondary);
+}
+
+.neon-box-primary {
+  box-shadow: 0 0 10px var(--primary), inset 0 0 10px var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn {
+  background: transparent;
+  color: var(--foreground);
+  padding: 12px 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-block;
+  border-radius: 30px;
+  border: 2px solid var(--primary);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Section Spacing */
+.section-padding {
+  padding: 80px 0;
+}
+
+/* Marquee Styles */
+.marquee {
+  position: fixed;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 9999;
+  box-shadow: 0 0 10px var(--primary);
+}
+.marquee-top { top: 0; left: 0; right: 0; height: 35px; line-height: 35px; }
+.marquee-bottom { bottom: 0; left: 0; right: 0; height: 35px; line-height: 35px; }
+
+.marquee-content {
+  display: inline-block;
+  animation: scroll-x 20s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+body {
+  padding-top: 35px !important;
+  padding-bottom: 35px !important;
+}
+
+/* =========================================================
+   COMPLETELY REMOVE NEO-BRUTALISM & OVERHAUL COLORS (FUNKY NEON THEME)
+   ========================================================= */
+
+/* Overhaul all Shopify Color Schemes to a Sleek Light Mode */
+.color-scheme-1, .color-scheme-2, .color-scheme-3, .color-scheme-4, .color-scheme-5,
+.color-scheme-83016133-e6a4-4065-b755-cd2967408a17, 
+.color-scheme-7950ca4a-f3c7-47b9-aded-8282daa840a2, 
+.color-scheme-d3c7edfe-7214-4f35-8e78-917b8a4aa56e, 
+.color-scheme-c19c7e86-60a9-4d83-8715-fabed4b5b7e5, 
+.color-scheme-5a7948e0-bcc2-4d90-bcda-f5c915c1c2cc {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+}
+
+/* Specific inner components need to be clean */
+.card__inner, .card-wrapper, .global-media-settings, .facets__summary, .select__select, .field__input {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #eeeeee !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02) !important;
+}
+
+/* Buttons must be Magenta and Cyan */
+.button, .btn, .customer button, button {
+  background-color: transparent !important;
+  color: #111 !important;
+  border: 2px solid #ff00ff !important;
+  border-radius: 30px !important;
+  text-transform: uppercase !important;
+  font-weight: bold !important;
+  transition: all 0.3s ease !important;
+}
+
+.button:hover, .btn:hover, button:hover {
+  background-color: #ff00ff !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   NUCLEAR ANTI-BRUTALISM FOR INPUTS & FORMS
+   ========================================================= */
+input, select, textarea, .field__input, .select__select {
+  background-color: #fafafa !important;
+  color: #111 !important;
+  border: 1px solid #dddddd !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  outline: none !important;
+  transition: all 0.3s ease !important;
+}
+
+input:focus, select:focus, textarea:focus, .field__input:focus {
+  border-color: #ff00ff !important;
+}
+
+/* Fix global container white backgrounds */
+.container, .section-padding, main {
+  background-color: transparent !important;
+}
+
+/* Remove thick borders, hard shadows, and sharp corners globally (Nuclear Option) */
+*, *::before, *::after {
+  box-shadow: none !important;
+}
+
+/* Marquee Animation for ImageSlider */
+.marquee-content {
+  animation: scroll var(--animation-duration, 40s) linear infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% / 3)); }
+}
+
+[class*="card"], [class*="input"], [class*="badge"], img, form, .shopify-section {
+  border: none !important;
+  border-radius: 12px !important;
+}
+
+/* Shopify Header Overrides for Light E-commerce Look */
+.header-wrapper, .announcement-bar, .header, .header__inline-menu, .header__heading-link, .menu-drawer__menu-item {
+  background-color: #ffffff !important;
+  color: #111 !important;
+  border-bottom: 1px solid #eaeaea !important;
+}
+
+.header__menu-item, .header__icon, .announcement-bar__message {
+  color: #111 !important;
+}
+
+.header__menu-item:hover, .header__icon:hover, .menu-drawer__menu-item:hover {
+  color: #ff00ff !important;
+}
+
+.search-modal__form {
+  background: transparent !important;
+}
+
+/* =========================================================
+   INTERACTIVE PRODUCTS & INSTALLATIONS
+   ========================================================= */
+
+.category-link {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  display: block;
+}
+
+.category-link:hover {
+  transform: translateY(-10px) scale(1.05) !important;
+  box-shadow: 0 15px 30px rgba(0, 255, 255, 0.3) !important;
+  border-radius: 12px;
+}
+
+.category-link:hover .category-img img {
+  transform: scale(1.1) !important;
+  filter: brightness(1.2) contrast(1.1) saturate(1.2);
+}
+
+.category-img {
+  overflow: hidden !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.category-img img {
+  transition: all 0.5s ease !important;
+}
+
+/* Make product text glow on hover */
+.category-link:hover button {
+  background: #39FF14 !important;
+  color: #000 !important;
+  box-shadow: 0 0 20px #39FF14 !important;
+}
+
+/* Restore soft shadows for some elements so it's not totally flat */
+.card-wrapper, .header, .footer, .btn, .button {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important; 
+}
+
+.marquee-content {
+  animation: scroll-fast var(--animation-duration, 40s) linear infinite;
+}
+
+@keyframes scroll-fast {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% / 3)); }
+}
+
+/* Ensure images inside cards are also rounded */
+[class*="card"] img {
+  border-radius: 12px !important;
+}
+
+/* Specific Shopify overrides for brutalism removal */
+.global-media-settings,
+.card--standard .card__inner,
+.card-wrapper,
+.facets__summary,
+.select__select,
+.field__input,
+.customer .field input,
+.customer select {
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+/* Remove hard outline on focus */
+*:focus-visible {
+  outline: 2px solid var(--secondary) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 10px var(--secondary) !important;
+}
+
+/* Ensure no pseudo-element borders (Shopify Dawn theme uses ::after for borders) */
+.card-wrapper::after,
+.card__inner::after,
+.card__media::after,
+.global-media-settings::after,
+.button::after,
+.btn::after,
+.field::after,
+.select::after,
+.customer .field::after,
+.customer select::after,
+.header-wrapper::after,
+.announcement-bar::after,
+.search-modal__form::after,
+.disclosure__button::after,
+.localization-selector::after {
+  content: none !important;
+  display: none !important;
+  border: none !important;
+}
+
+/* =========================================================
+   DEEP FIX FOR CLONED HEADER & ANNOUNCEMENT BAR
+   ========================================================= */
+.announcement-bar,
+.utility-bar,
+.header-wrapper,
+.header,
+.menu-drawer__navigation,
+.search-modal,
+.search-modal__content {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.announcement-bar *,
+.header-wrapper *,
+.header * {
+  color: #111111 !important;
+  border-color: #eee !important;
+}
+
+/* Fix Search Input and Selectors (Country dropdown) */
+.search-modal__form,
+.field__input,
+.disclosure__button,
+.localization-selector {
+  background-color: #fafafa !important;
+  color: #111111 !important;
+  border: 1px solid #ddd !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+
+.header__search .search-modal__form {
+  box-shadow: none !important;
+}
+
+/* Remove hard borders from SVGs and specific buttons in header */
+.header__icon, .modal__toggle-open, .search__button {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.header__icon svg, .modal__toggle-open svg, .search__button svg {
+  fill: #111111 !important;
+  color: #111111 !important;
+}

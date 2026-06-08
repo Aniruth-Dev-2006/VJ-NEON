@@ -1,0 +1,1120 @@
+<div id="shopify-section-template--19713876885686__certified_reviews_bfCVjp" class="shopify-section"><style>
+  .yotpo-seo-page-layout{margin:0}
+  .modal-content {  
+    -webkit-animation-name: zoom;
+    -webkit-animation-duration: 0.6s;
+    animation-name: zoom;
+    animation-duration: 0.6s;
+  }
+
+  @-webkit-keyframes zoom {
+    from { -webkit-transform: scale(0); } 
+    to { -webkit-transform: scale(1); }
+  }
+
+  @keyframes zoom {
+    from { transform: scale(0); } 
+    to { transform: scale(1); }
+  }
+
+  .reviewBlock-image img {
+    cursor: pointer;
+  }
+
+  .dynamicImage {
+    max-width: 500px;
+    width: auto !important;
+  }
+
+  @media screen and (max-width: 767px) {
+    .dynamicImage {
+      width: 100% !important;
+    }
+
+    .reviewImagePopupCls {
+      right: 15px !important;
+      top: -15px !important;
+    }
+
+    .reviewImageWrapper {
+      padding: 20px !important;
+      width: 100% !important;
+    }
+  }
+
+  .reviewImagePopupCls {
+    cursor: pointer;
+    position: absolute;
+    right: -36px;
+    top: 0px; /* Fixed from -0px */
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    line-height: 15px;
+  }
+
+  .reviewImageWrapper {
+    position: relative;
+  }
+
+  .reviewImagePopup {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000c9;
+    z-index: 999999;
+  }
+
+  @media screen and (max-width: 1000px) {
+    .rev-pag > .intro.rev {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .reviewBlock {
+      flex-direction: column;
+    }
+
+    .reviewBlock-image {
+      padding: 0 20px 15px 20px;
+    }
+
+    .reviewBlock-content span.name {
+      font-size: 20px;
+    }
+  }
+
+  .review.paginations {
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 60px;
+  }
+
+  #pagesContainer span {
+    height: 25px;
+    width: 20px;
+    display: inline-block;
+  }
+
+  .review.paginations button .icon-caret {
+    height: 0.6rem;
+  }
+
+  .review.paginations button[disabled] {
+    display: none;
+  }
+
+  #prevPage {
+    transform: rotate(90deg);
+  }
+
+  #nextPage {
+    transform: rotate(-90deg);
+  }
+
+  .review.paginations button {
+    border: none;
+    background: none;
+  }
+
+  .reviewBlockWrapper {
+    padding-top: 60px;
+  }
+
+  .reviewBlock {
+    display: flex;
+    border: 4px solid #c1c1c1;
+    margin-bottom: 25px;
+    justify-content: space-between;
+  }
+
+  .reviewBlock-content {
+    padding: 15px 20px;
+  }
+
+  .reviewBlock img {
+    border-radius: 0;
+  }
+
+  .review-title {
+    font-weight: bold;
+    margin-bottom: 0px;
+  }
+
+  .review-rating {
+    margin: 6px 0 4px 0; 
+  }
+
+  #y-badges .y-badge-stars {
+    left: 14px !important;
+  }
+</style>
+
+<div class="main-scrolling-container product trust rev-pag" id="review-section">
+  <div class="intro rev">
+    <div class="container">   
+      <!-- Yotpo star badge -->
+      <script type="text/javascript">
+        var yotpo_app_key = "V42lAZEWuPjWeWs2Hz7BXXY95er9oPZOyr6siskt";
+        (function e() {
+          var e = document.createElement("script");
+          e.type = "text/javascript";
+          e.async = true;
+          e.src = "//staticw2.yotpo.com/V42lAZEWuPjWeWs2Hz7BXXY95er9oPZOyr6siskt/widget.js";
+          var t = document.getElementsByTagName("script")[0];
+          t.parentNode.insertBefore(e, t);
+        })();
+      </script>
+      <div id="y-badges" class="yotpo yotpo-badge badge-init">&nbsp;</div>
+
+      <!-- Yotpo widget - Review Collector -->
+      <script type="text/javascript">
+        (function e() {
+          var e = document.createElement("script");
+          e.type = "text/javascript";
+          e.async = true;
+          e.src = "//staticw2.yotpo.com/V42lAZEWuPjWeWs2Hz7BXXY95er9oPZOyr6siskt/widget.js";
+          var t = document.getElementsByTagName("script")[0];
+          t.parentNode.insertBefore(e, t);
+        })();
+      </script>
+      <div id="yotpo-testimonials-custom-tab"></div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    let reviewImage = document.querySelectorAll('.reviewBlock-image img');
+    let reviewImageCloseBtn = document.querySelector('.reviewImagePopupCls');
+
+    if (reviewImage) {
+      reviewImage.forEach(i => {
+        i.addEventListener('click', () => {
+          let reviewImagePopup = document.querySelector('.reviewImagePopup');
+          let rap = document.querySelector('.reviewImageWrapper div');
+          reviewImagePopup.style.display = 'flex';
+          rap.innerHTML = ''; // Clear previous image
+          let im = i.cloneNode(true);
+          im.setAttribute('class', 'dynamicImage modal-content');
+          rap.appendChild(im);
+        });
+      });
+    }
+
+    if (reviewImageCloseBtn) {
+      reviewImageCloseBtn.addEventListener('click', () => {
+        let reviewImagePopup = document.querySelector('.reviewImagePopup');
+        reviewImagePopup.style.display = 'none';
+        let rap = document.querySelector('.reviewImageWrapper div');
+        rap.innerHTML = ''; // Clear image on close
+      });
+    }
+
+    function pagination() {
+      const reviewsPerPage = 5;
+      let currentPage = 1;
+
+      function updateReviewsVisibility() {
+        const reviews = document.querySelectorAll('.reviewBlockWrapper .reviewBlock');
+        const totalPages = Math.ceil(reviews.length / reviewsPerPage);
+
+        reviews.forEach((review, index) => {
+          review.style.display = index >= (currentPage - 1) * reviewsPerPage && index < currentPage * reviewsPerPage ? '' : 'none';
+        });
+
+        updatePaginationControls(totalPages);
+        document.getElementById('prevPage').disabled = currentPage === 1;
+        document.getElementById('nextPage').disabled = currentPage === totalPages;
+      }
+
+      function updatePaginationControls(totalPages) {
+        const pagesContainer = document.getElementById('pagesContainer');
+        pagesContainer.innerHTML = ''; 
+
+        for (let i = 1; i <= totalPages; i++) {
+          const pageNumberElem = document.createElement('span');
+          pageNumberElem.innerText = i;
+          pageNumberElem.style.borderBottom = i === currentPage ? 'solid 1px #8b5cf6' : 'none';
+          pageNumberElem.style.opacity = i === currentPage ? '0.7' : '1';
+          pageNumberElem.style.cursor = 'pointer';
+          pageNumberElem.style.margin = '0 15px';
+          pageNumberElem.addEventListener('click', () => {
+            currentPage = i;
+            updateReviewsVisibility();
+          });
+
+          pagesContainer.appendChild(pageNumberElem);
+        }
+      }
+
+      document.getElementById('prevPage').addEventListener('click', function () {
+        if (currentPage > 1) {
+          currentPage--;
+          updateReviewsVisibility();
+        }
+      });
+
+      document.getElementById('nextPage').addEventListener('click', function () {
+        const totalReviews = document.querySelectorAll('.reviewBlockWrapper .reviewBlock').length;
+        const totalPages = Math.ceil(totalReviews / reviewsPerPage);
+        if (currentPage < totalPages) {
+          currentPage++;
+          updateReviewsVisibility();
+        }
+      });
+
+      updateReviewsVisibility();
+    }
+    pagination();
+
+    let paginationButtons = document.querySelectorAll('.review.paginations > button');
+    let paginationButtons2 = document.querySelectorAll('.review.paginations > #pagesContainer span');
+    let buttonEvent = [...paginationButtons, ...paginationButtons2];
+    buttonEvent.forEach(button => {
+      button.addEventListener('click', function scrollToReviewSection() {
+        const reviewSection = document.getElementById('review-section');
+        const yOffset = -40;
+        const y = reviewSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+  });
+</script>
+<style> #shopify-section-template--19713876885686__certified_reviews_bfCVjp #review-section {padding-top: 20px; padding-bottom: 20px;} </style></div><section id="shopify-section-template--19713876885686__blog_slider_f9j3wL" class="shopify-section section"><link rel="stylesheet" href="/cdn/shop/t/117/assets/component-slider.css@v=292301775199917591778141241.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/cdn/shop/t/117/assets/component-card.css@v=118821840535051482121778047420.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/cdn/shop/t/117/assets/component-article-card.css@v=47105078945762260691777636539.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/cdn/shop/t/117/assets/section-featured-blog.css@v=36629982431115873811777636643.css" media="print" onload="this.media='all'">
+
+<noscript><link href="/cdn/shop/t/117/assets/component-slider.css@v=292301775199917591778141241.css" rel="stylesheet" type="text/css" media="all" /></noscript>
+<noscript><link href="/cdn/shop/t/117/assets/component-card.css@v=118821840535051482121778047420.css" rel="stylesheet" type="text/css" media="all" /></noscript>
+<noscript><link href="/cdn/shop/t/117/assets/component-article-card.css@v=47105078945762260691777636539.css" rel="stylesheet" type="text/css" media="all" /></noscript>
+
+<link href="/cdn/shop/t/117/assets/section-featured-blog.css@v=36629982431115873811777636643.css" rel="stylesheet" type="text/css" media="all" />
+<style data-shopify>.section-template--19713876885686__blog_slider_f9j3wL-padding {
+    padding-top: 27px;
+    padding-bottom: 27px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-template--19713876885686__blog_slider_f9j3wL-padding {
+      padding-top: 36px;
+      padding-bottom: 36px;
+    }
+  }</style><div class="blog web_mobile color-background-1 gradient">
+  <div class="container custom_owl_dots isolate section-template--19713876885686__blog_slider_f9j3wL-padding"><div class="title-wrapper-with-link blog-heading title-wrapper--self-padded-tablet-down title-wrapper--no-top-margin">
+        <h2 id="SectionHeading-template--19713876885686__blog_slider_f9j3wL" class="blog__title h1">
+          Blog
+        </h2><div class="blog-view-all-button">
+            <a
+              href="/blogs/posts"
+              class="link underlined-link large-up-hide view-all-button"
+            >
+              View all
+            </a>
+          </div></div>
+      <p class="blog-paragraph">Let us walk you through the journey of a sign and its best use in a trending way!</p><slider-component class="slider-mobile-gutter">
+        <ul
+          id="Slider-template--19713876885686__blog_slider_f9j3wL"
+          class="blog__posts articles-wrapper contains-card blog-carousel owl-carousel contains-card--article contains-card--standard grid grid--peek grid--2-col-tablet grid---col-desktop slider slider--tablet"
+          role="list"
+        ><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-1"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_wedding.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="How Long Do LED Neon Signs Really Last? What We’ve Seen at VJ NEON®"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/how-long-do-led-neon-signs-really-last-what-we-ve-seen-at-crazy-neon%C3%82%C2%AE" class="full-unstyled-link">
+                How Long Do LED Neon Signs Really Last? What We...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/how-long-do-led-neon-signs-really-last-what-we-ve-seen-at-crazy-neon%C3%82%C2%AE" class="full-unstyled-link">
+              How Long Do LED Neon Signs Really Last? What We...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-2"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_cafe.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="How Do Neon Signs Influence Customer Dwell Time in Cafés &amp; Bars?"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/how-do-neon-signs-influence-customer-dwell-time-in-cafes-bars" class="full-unstyled-link">
+                How Do Neon Signs Influence Customer Dwell Time...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/how-do-neon-signs-influence-customer-dwell-time-in-cafes-bars" class="full-unstyled-link">
+              How Do Neon Signs Influence Customer Dwell Time...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-3"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_wedding.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Why Modern Retail Stores Are Replacing Printed Signage With LED Neon"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="1604"
+                height="981"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/why-modern-retail-stores-are-replacing-printed-signage-with-led-neon" class="full-unstyled-link">
+                Why Modern Retail Stores Are Replacing Printed ...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/why-modern-retail-stores-are-replacing-printed-signage-with-led-neon" class="full-unstyled-link">
+              Why Modern Retail Stores Are Replacing Printed ...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-4"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_wedding.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Are Neon Lights Safe? What You Should Know About LED Neon Signs"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/are-neon-lights-safe-what-you-should-know-about-led-neon-signs" class="full-unstyled-link">
+                Are Neon Lights Safe? What You Should Know Abou...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/are-neon-lights-safe-what-you-should-know-about-led-neon-signs" class="full-unstyled-link">
+              Are Neon Lights Safe? What You Should Know Abou...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-5"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_wedding.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Do Neon Signs Use a Lot of Electricity? Real Costs Explained"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/do-neon-signs-use-a-lot-of-electricity-real-costs-explained" class="full-unstyled-link">
+                Do Neon Signs Use a Lot of Electricity? Real Co...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/do-neon-signs-use-a-lot-of-electricity-real-costs-explained" class="full-unstyled-link">
+              Do Neon Signs Use a Lot of Electricity? Real Co...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-6"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_cafe.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Neon Signs vs. Ultra-Thin Lightbox Signs: Which Delivers Better Visibility for Modern Spaces?"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/neon-signs-vs-ultra-thin-lightbox-signs-which-delivers-better-visibility-for-modern-spaces" class="full-unstyled-link">
+                Neon Signs vs. Ultra-Thin Lightbox Signs: Which...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/neon-signs-vs-ultra-thin-lightbox-signs-which-delivers-better-visibility-for-modern-spaces" class="full-unstyled-link">
+              Neon Signs vs. Ultra-Thin Lightbox Signs: Which...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-7"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_wedding.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Outdoor Neon Signs: What to Know Before You Install"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/outdoor-neon-signs-what-to-know-before-you-install" class="full-unstyled-link">
+                Outdoor Neon Signs: What to Know Before You Ins...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/outdoor-neon-signs-what-to-know-before-you-install" class="full-unstyled-link">
+              Outdoor Neon Signs: What to Know Before You Ins...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-8"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_cafe.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="The Best Places to Hang Your Neon Signs Indoors"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/the-best-places-to-hang-your-neon-signs-indoors" class="full-unstyled-link">
+                The Best Places to Hang Your Neon Signs Indoors
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/the-best-places-to-hang-your-neon-signs-indoors" class="full-unstyled-link">
+              The Best Places to Hang Your Neon Signs Indoors
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-9"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_cafe.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="UL Certification Explained: The Hidden Factor Behind Safe Neon Signs"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/ul-certification-explained-the-hidden-factor-behind-safe-neon-signs" class="full-unstyled-link">
+                UL Certification Explained: The Hidden Factor B...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/ul-certification-explained-the-hidden-factor-behind-safe-neon-signs" class="full-unstyled-link">
+              UL Certification Explained: The Hidden Factor B...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-10"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_cafe.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Searching for Neon Signs Near Me? Here’s What You Need to Know"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/searching-for-neon-signs-near-me-here-s-what-you-need-to-know" class="full-unstyled-link">
+                Searching for Neon Signs Near Me? Here’s What Y...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/searching-for-neon-signs-near-me-here-s-what-you-need-to-know" class="full-unstyled-link">
+              Searching for Neon Signs Near Me? Here’s What Y...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-11"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_wedding.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Neon Signs vs. Channel Letters: What Actually Works Better for Your Business?"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/neon-signs-vs-channel-letters-what-actually-works-better-for-your-business" class="full-unstyled-link">
+                Neon Signs vs. Channel Letters: What Actually W...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/neon-signs-vs-channel-letters-what-actually-works-better-for-your-business" class="full-unstyled-link">
+              Neon Signs vs. Channel Letters: What Actually W...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li><li
+              id="Slide-template--19713876885686__blog_slider_f9j3wL-12"
+              class="blog__post grid__item article item slider__slide slider__slide--full-width"
+            >
+              
+<div class="articles_card article-card-wrapper card-wrapper underline-links-hover">
+    
+    <div
+      class="
+        card article-card
+        card--standard
+        
+         card--media
+        
+        
+      "
+      style="--ratio-percent: 60.24096385542169%;"
+    >
+      <div
+        class="card__inner  color-scheme-2 gradient ratio"
+        style="--ratio-percent: 60.24096385542169%;"
+      ><div class="article-card__image-wrapper card__media">
+            <div
+              class="article-card__image media media--hover-effect"
+              
+            >
+              
+              <img
+                src="/images/neon_cafe.png"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="Types of Neon Signs: LED Neon, Uses, Features &amp; How to Choose the Right One"
+                class="motion-reduce"
+                
+                  loading="lazy"
+                
+                width="818"
+                height="500"
+              >
+              
+            </div>
+          </div><div class="article_content card_content card__content">
+          <div class="blog_info card_info card__information">
+            <h3 class="card__heading">
+              <a href="/blogs/posts/types-of-neon-signs-led-neon-uses-features-how-to-choose-the-right-one" class="full-unstyled-link">
+                Types of Neon Signs: LED Neon, Uses, Features &amp;...
+              </a>
+            </h3>
+            <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+      </div>
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="/blogs/posts/types-of-neon-signs-led-neon-uses-features-how-to-choose-the-right-one" class="full-unstyled-link">
+              Types of Neon Signs: LED Neon, Uses, Features &amp;...
+            </a>
+          </h3>
+          <div class="article-card__info caption-with-letter-spacing h5"></div></div></div>
+    </div>
+  </div>
+            </li></ul><div class="slider-buttons no-js-hidden">
+            <button
+              type="button"
+              class="slider-button slider-button--prev"
+              name="previous"
+              aria-label="Slide left"
+            >
+              <svg aria-hidden="true" focIndiable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="#8b5cf6">
+</svg>
+
+            </button>
+            <div class="slider-counter caption">
+              <span class="slider-counter--current">1</span>
+              <span aria-hidden="true"> / </span>
+              <span class="visually-hidden">of</span>
+              <span class="slider-counter--total">12</span>
+            </div>
+            <button
+              type="button"
+              class="slider-button slider-button--next"
+              name="next"
+              aria-label="Slide right"
+            >
+              <svg aria-hidden="true" focIndiable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="#8b5cf6">
+</svg>
+
+            </button>
+          </div></slider-component><div class="blog__view-all center small-hide medium-hide">
+          <a
+            href="/blogs/posts"
+            id="ViewAll-template--19713876885686__blog_slider_f9j3wL"
+            class="blog__button"
+            aria-labelledby="ViewAll-template--19713876885686__blog_slider_f9j3wL SectionHeading-template--19713876885686__blog_slider_f9j3wL"
+          >
+            View all
+          </a>
+        </div></div>
+</div>
+
+
+<script>
+  jQuery('.blog-carousel').owlCarousel({
+    autoplay: false,
+    margin: 20,
+    stagePadding: 0,
+    responsiveClass: true,
+    autoHeight: true,
+    autoplayTimeout: 7000,
+    smartSpeed: 800,
+    dots: false,
+    loop: true,
+    nav: true,
+    responsive: {
+      0: {
+        items: 2,
+        nav: false,
+      },
+
+      600: {
+        items: 3,
+        nav: false,
+      },
+
+      1024: {
+        items: 4,
+        nav: true,
+      },
+
+      1366: {
+        items: 4,
+        stagePadding: 0,
+      },
+    },
+  });
+</script>
+</section>
